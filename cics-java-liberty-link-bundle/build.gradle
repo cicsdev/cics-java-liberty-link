@@ -3,11 +3,11 @@
  */
 
 plugins {
-    id 'com.ibm.cics.bundle' version "1.0.7"
+    id 'com.ibm.cics.bundle' version "1.0.14"
 }
 
 dependencies {
-    cicsBundlePart project(path: ':cics-java-liberty-link-app', configuration: 'archives')
+    cicsBundlePart project(path: ':cics-java-liberty-link-app', configuration: 'warElements')
 }
 
 cicsBundle {
