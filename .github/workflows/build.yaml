@@ -71,15 +71,19 @@ jobs:
         jdk: [8, 11, 17, 21, 25]
     steps:
     - uses: actions/checkout@v4
+    # Gradle 9 requires JDK 17+ to run, so JDK 17 is installed last (becomes JAVA_HOME).
+    # The matrix JDK is used as the target Java version through the Gradle toolchain.
     - name: Set up JDK ${{ matrix.jdk }}
       uses: actions/setup-java@v4
       with:
-        java-version: ${{ matrix.jdk }}
+        java-version: |
+          ${{ matrix.jdk }}
+          17
         distribution: 'semeru'
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v4
       with:
-        gradle-version: 8.14.4
+        gradle-version: 9.9.4
     - name: Build with Gradle
       run: gradle build -Pjava_version=${{ matrix.jdk }}
 
@@ -92,10 +96,14 @@ jobs:
         jdk: [8, 11, 17, 21, 25]
     steps:
     - uses: actions/checkout@v4
+    # Gradle 9 requires JDK 17+ to run, so JDK 17 is installed last (becomes JAVA_HOME).
+    # The matrix JDK is used as the target Java version through the Gradle toolchain.
     - name: Set up JDK ${{ matrix.jdk }}
       uses: actions/setup-java@v4
       with:
-        java-version: ${{ matrix.jdk }}
+        java-version: |
+          ${{ matrix.jdk }}
+          17
         distribution: 'semeru'
     - name: Build with Gradle Wrapper
       run: ./gradlew build -Pjava_version=${{ matrix.jdk }}
